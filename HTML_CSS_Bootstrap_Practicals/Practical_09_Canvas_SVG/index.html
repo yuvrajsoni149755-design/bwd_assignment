@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML5 Canvas & SVG</title><link rel="stylesheet" href="../css/style.css">
+<style></style></head><body>
+<header class="top"><div class="wrap"><span class="pill">BCA • Web Technology Practical</span><h1>HTML5 Canvas & SVG</h1><p>Basic shapes on Canvas and a scalable college emblem in SVG.</p></div></header>
+<nav><div class="wrap"><a href="index.html">Home</a><a href="#content">Explore</a><a href="#contact">Contact</a></div></nav><main id="content" class="wrap">
+<section class="card"><h2>Canvas Drawing</h2><canvas id="art" width="650" height="300" style="width:100%;max-width:650px;border:1px solid #cbd5e1;border-radius:12px;background:#fff"></canvas><p class="muted">The canvas is drawn with JavaScript after the page loads.</p></section><section class="card"><h2>College Logo (SVG)</h2><img src="../images/college-logo.svg" width="220" alt="Sample college logo created with SVG"></section>
+<script>
+const c=document.getElementById('art'),x=c.getContext('2d');
+x.fillStyle='#dbeafe';x.fillRect(25,25,170,95);
+x.beginPath();x.arc(300,75,48,0,Math.PI*2);x.fillStyle='#a78bfa';x.fill();
+x.beginPath();x.moveTo(390,150);x.lineTo(590,35);x.strokeStyle='#0f766e';x.lineWidth=6;x.stroke();
+x.fillStyle='#172554';x.font='bold 28px Arial';x.fillText('Learn • Create • Grow',25,230);
+</script>
+</main><footer id="contact">Created for HTML5, CSS & Bootstrap practical submission • Soni Yuvraj</footer>
+</body></html>

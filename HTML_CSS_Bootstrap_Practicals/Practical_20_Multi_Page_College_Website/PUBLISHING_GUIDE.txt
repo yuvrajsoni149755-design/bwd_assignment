@@ -1,0 +1,20 @@
+# Practical 20 — Publishing guide
+
+This practical is a small multi-page website:
+- `index.html` is the home page.
+- `about.html` is the About page.
+- `courses.html` is the Courses page.
+
+## Test locally
+Open `index.html` in a browser and use the navigation links to visit the other pages. Keep all three HTML files in the same folder.
+
+## Publish on a web server
+1. Choose a hosting service such as GitHub Pages or your college-provided web hosting.
+2. Create a new website/repository on that service (follow your college's submission rules).
+3. Upload the complete website files, keeping the folder structure intact.
+4. Ensure the home page is named `index.html`.
+5. Enable publishing/hosting in the service settings if required.
+6. Wait for the hosting service to provide a public website URL.
+7. Open that URL in a browser and test all navigation links and page content.
+
+A website URL is available only after you actually publish the files. This practical folder is ready for local testing; it has not been published to a live server.

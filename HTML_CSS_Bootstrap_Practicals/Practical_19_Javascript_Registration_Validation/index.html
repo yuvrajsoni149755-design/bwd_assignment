@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Validated Student Registration</title><link rel="stylesheet" href="../css/style.css">
+<style>.error{color:#b91c1c;font-size:.9rem;min-height:20px}.success{background:#dcfce7;color:#166534;padding:14px;border-radius:9px}</style></head><body>
+<header class="top"><div class="wrap"><h1>Student Registration</h1><p>Complete the form. Fields are checked before submission.</p></div></header><main class="wrap"><section class="card"><form id="registrationForm" novalidate>
+<label for="fullName">Full Name</label><input id="fullName" type="text" autocomplete="name"><div id="nameError" class="error"></div>
+<label for="email">Email</label><input id="email" type="email" autocomplete="email"><div id="emailError" class="error"></div>
+<label for="password">Password</label><input id="password" type="password" autocomplete="new-password"><div id="passwordError" class="error"></div>
+<label>Gender</label><label><input type="radio" name="gender" value="Female"> Female</label><label><input type="radio" name="gender" value="Male"> Male</label><label><input type="radio" name="gender" value="Other"> Other</label><div id="genderError" class="error"></div>
+<label for="course">Course</label><select id="course"><option value="">Select a course</option><option>BCA</option><option>BBA</option><option>B.Com</option></select><div id="courseError" class="error"></div>
+<label for="address">Address</label><textarea id="address" rows="3"></textarea><div id="addressError" class="error"></div>
+<button type="submit">Validate & Submit</button><button type="reset" class="secondary">Reset</button></form><div id="formStatus" aria-live="polite"></div></section></main>
+<script>
+function setError(id,message){document.getElementById(id).textContent=message;}
+document.getElementById("registrationForm").addEventListener("submit",function(e){e.preventDefault();let valid=true;document.querySelectorAll(".error").forEach(el=>el.textContent="");document.getElementById("formStatus").textContent="";
+const name=document.getElementById("fullName").value.trim(),email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,course=document.getElementById("course").value,address=document.getElementById("address").value.trim(),gender=document.querySelector('input[name="gender"]:checked');
+if(name.length<2){setError("nameError","Please enter a name with at least 2 characters.");valid=false;}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setError("emailError","Please enter a valid email address.");valid=false;}
+if(password.length<8){setError("passwordError","Password must contain at least 8 characters.");valid=false;}
+if(!gender){setError("genderError","Please select a gender option.");valid=false;}
+if(!course){setError("courseError","Please select a course.");valid=false;}
+if(address.length<5){setError("addressError","Please enter a complete address.");valid=false;}
+if(valid){document.getElementById("formStatus").innerHTML='<p class="success">Validation successful! The sample registration form is complete.</p>';alert("Registration details validated successfully.");}});
+document.getElementById("registrationForm").addEventListener("reset",function(){document.querySelectorAll(".error").forEach(el=>el.textContent="");document.getElementById("formStatus").textContent="";});
+</script></body></html>

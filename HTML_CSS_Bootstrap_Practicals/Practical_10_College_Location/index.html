@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Location & Iframe</title><link rel="stylesheet" href="../css/style.css">
+<style></style></head><body>
+<header class="top"><div class="wrap"><span class="pill">BCA • Web Technology Practical</span><h1>College Location & Iframe</h1><p>A simple geolocation demonstration and an embedded map.</p></div></header>
+<nav><div class="wrap"><a href="index.html">Home</a><a href="#content">Explore</a><a href="#contact">Contact</a></div></nav><main id="content" class="wrap">
+<section class="card"><h2>Find My Current Location</h2><p>Press the button and allow location permission to display your approximate coordinates. Location is accessed only after you click.</p><button onclick="locate()">Show My Location</button><p id="location-result" aria-live="polite">Location has not been requested.</p></section>
+<section class="card"><h2>Map of Ahmedabad</h2><iframe title="Map showing Ahmedabad" src="https://www.openstreetmap.org/export/embed.html?bbox=72.50%2C22.95%2C72.70%2C23.12&amp;layer=mapnik" width="100%" height="380" style="border:1px solid #cbd5e1;border-radius:12px"></iframe><p>An <b>iframe</b> embeds another webpage or resource inside the current webpage. Here it displays an interactive map without building a map application from scratch.</p></section>
+<script>
+function locate(){const out=document.getElementById('location-result');if(!navigator.geolocation){out.textContent='Geolocation is not supported by this browser.';return;}out.textContent='Requesting location permission...';navigator.geolocation.getCurrentPosition(p=>{out.textContent='Latitude: '+p.coords.latitude.toFixed(5)+' | Longitude: '+p.coords.longitude.toFixed(5);},e=>{out.textContent='Unable to get location. Check browser permission and try again.';});}
+</script>
+</main><footer id="contact">Created for HTML5, CSS & Bootstrap practical submission • Soni Yuvraj</footer>
+</body></html>
